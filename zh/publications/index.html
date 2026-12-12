@@ -57,7 +57,9 @@
         <h1>研究论文</h1>
         <div class="page-hero__footer">
           <p>
-            研究成果覆盖基座模型、自动驾驶、世界模型、多模态学习、三维视觉、规划与仿真。目录及引用数取自 2026 年 11 月 12 日的 Google Scholar 快照。共收录 79 条成果记录，含专利与单独收录的不同版本，已排除 3 条独立补充材料记录。本次新增的 <a href="https://arxiv.org/abs/2609.24337">LiAuto-MindViT</a> 于 2026 年 9 月 21 日在 arXiv 首发。
+            研究方向涵盖基座模型、自动驾驶、世界模型、多模态学习、三维视觉、规划与仿真。
+            本次新增 3 篇预印本，分别是 <a href="https://arxiv.org/abs/2611.29665">PROPS</a>、<a href="https://arxiv.org/abs/2611.26745">MomentMem</a> 和 <a href="https://arxiv.org/abs/2609.24271">ME-Brain-1.0</a>。
+            目录和引用数取自 2026 年 12 月 12 日的 Google Scholar 快照。共收录 82 条成果，含专利与单独收录的不同版本，已排除 3 条独立补充材料。
           </p>
           <a
             class="text-link"
@@ -70,19 +72,14 @@
       </header>
 
       <section class="publication-tools" aria-label="论文筛选">
-        <label>
-          <span class="skip-link">搜索论文</span>
-          <input
-            type="search"
-            data-publication-search
-            placeholder="搜索标题、作者或会议期刊"
-            autocomplete="off"
-          />
-        </label>
-        <label>
-          <span class="skip-link">按年份筛选</span>
-          <select data-publication-year></select>
-        </label>
+        <input
+          type="search"
+          data-publication-search
+          aria-label="搜索论文"
+          placeholder="搜索标题、作者或会议期刊"
+          autocomplete="off"
+        />
+        <select data-publication-year aria-label="按年份筛选"></select>
         <span class="publication-tools__count" data-publication-count
           >正在载入论文…</span
         >
@@ -91,7 +88,7 @@
       <section
         class="publication-list"
         data-publication-list
-        data-source="../../data/publications.json?v=20261112"
+        data-source="../../data/publications.json?v=20261212"
         aria-live="polite"
       >
         <p class="empty-state">正在载入论文…</p>

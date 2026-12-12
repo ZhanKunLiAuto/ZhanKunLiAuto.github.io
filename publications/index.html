@@ -59,7 +59,9 @@
         <h1>Publications</h1>
         <div class="page-hero__footer">
           <p>
-            This index covers foundation models, autonomous driving, world models, multimodal learning, 3D vision, planning, and simulation. The November 12, 2026 Google Scholar snapshot includes 79 records and their citation counts. Patents and separately indexed versions are included. Three standalone supplementary-material entries are excluded. The latest addition is <a href="https://arxiv.org/abs/2609.24337">LiAuto-MindViT</a>, first posted on arXiv on September 21, 2026.
+            This index covers foundation models, autonomous driving, world models, multimodal learning, 3D vision, planning, and simulation.
+            Newly indexed preprints include <a href="https://arxiv.org/abs/2611.29665">PROPS</a>, <a href="https://arxiv.org/abs/2611.26745">MomentMem</a>, and <a href="https://arxiv.org/abs/2609.24271">ME-Brain-1.0</a>.
+            The 82 records and citation counts reflect Google Scholar on December 12, 2026. They include patents and separately listed versions, excluding three standalone entries for supplementary materials.
           </p>
           <a
             class="text-link"
@@ -72,19 +74,14 @@
       </header>
 
       <section class="publication-tools" aria-label="Publication filters">
-        <label>
-          <span class="skip-link">Search publications</span>
-          <input
-            type="search"
-            data-publication-search
-            placeholder="Search title, author, or venue"
-            autocomplete="off"
-          />
-        </label>
-        <label>
-          <span class="skip-link">Filter by year</span>
-          <select data-publication-year></select>
-        </label>
+        <input
+          type="search"
+          data-publication-search
+          aria-label="Search publications"
+          placeholder="Search title, author, or venue"
+          autocomplete="off"
+        />
+        <select data-publication-year aria-label="Filter by year"></select>
         <span class="publication-tools__count" data-publication-count
           >Loading publications…</span
         >
@@ -93,7 +90,7 @@
       <section
         class="publication-list"
         data-publication-list
-        data-source="../data/publications.json?v=20261112"
+        data-source="../data/publications.json?v=20261212"
         aria-live="polite"
       >
         <p class="empty-state">Loading publications…</p>
