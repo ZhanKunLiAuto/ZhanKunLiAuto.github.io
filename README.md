@@ -28,21 +28,35 @@ The `#principles` section in both homepages contains eight personal principles f
 
 ## Update research metrics
 
-The homepage metrics are static HTML so they remain visible without JavaScript. Update both `index.html` and `zh/index.html`, as well as the `profile` object in `data/publications.json`, when refreshing the figures.
+[Update Google Scholar Metrics](.github/workflows/update-scholar.yml) runs daily at 22:17 UTC (06:17 the following day in Beijing) and on demand from Actions on `main`. Changes to the updater, its tests or the workflow also trigger a run. A successful run with changed data creates a commit and requests a GitHub Pages rebuild from the default branch. The job uses the built-in GitHub token. The static website itself needs no Python runtime.
 
-The December 12, 2026 snapshot reports **2,971 citations, h-index 20, and i10-index 37**. Since 2021, the corresponding figures are **2,947, 20, and 35**. Both language versions use this snapshot for the selected-paper cards and publication index. [Google Scholar profile](https://scholar.google.com/citations?user=1J061HIAAAAJ&hl=en&cstart=0&pagesize=100&sortby=pubdate) · [Raw snapshot](data/sources/scholar-2026-12-12.json)
+The updater reads the [public Google Scholar profile](https://scholar.google.com/citations?user=1J061HIAAAAJ&hl=en&pagesize=100) once and matches records by `citation_for_view`. It copies the profile totals and both time ranges directly from Scholar. The site lists a manually curated set of works, including patents and separately indexed versions. Extra entries appear in the run log for review. The updater leaves authors, titles, links, dates of publication and ordering intact.
 
-Google Scholar lists 85 records. The site displays **82 indexed works** after excluding three standalone supplementary-material records. It retains patents and separately indexed versions, each with its own citation count.
+Check the latest [site data](data/publications.json) or [dated snapshots](data/sources/). A refresh updates the citation counts and verification dates, the static metrics and five featured cards on each homepage, and the dates and JSON cache keys on both publication pages. Unchanged values leave the previous snapshot date intact.
 
-The December refresh adds three preprints to the index and features them on both homepages. The first submission dates on arXiv are November 22 for [PROPS](https://arxiv.org/abs/2611.29665), November 19 for [MomentMem](https://arxiv.org/abs/2611.26745), and September 21 for [ME-Brain-1.0](https://arxiv.org/abs/2609.24271). The site lists Jia Shi once for ME-Brain. The [report credits](https://arxiv.org/html/2609.24271v2) list Jia Shi under both action and project leadership.
+### Local verification
+
+From the repository root, use Python 3.12 in a virtual environment.
+
+```sh
+python3 -m pip install beautifulsoup4==4.14.3
+python3 -m unittest discover -s tests
+python3 scripts/update_scholar.py
+```
+
+The default command previews the proposed changes. Add `--write` to apply them. For an offline run, use `--html /path/to/profile.html` or `--snapshot /path/to/scholar-YYYY-MM-DD.json`. Review `git status` and `git diff`, including the new snapshot under `data/sources/`.
+
+A blocked request, malformed metrics, a missing or duplicate article ID, or an enabled “Show more” button stops publication. The live source is limited to the first 100 results. If the profile outgrows this page, review the complete data and supply a compatible snapshot. If the Pages rebuild fails after the push, retry the Pages build for the commit and verify the deployed JSON.
+
+### Publication history
+
+The December 12 refresh added three preprints to the index and featured them on both homepages. The first submission dates on arXiv are November 22 for [PROPS](https://arxiv.org/abs/2611.29665), November 19 for [MomentMem](https://arxiv.org/abs/2611.26745), and September 21 for [ME-Brain-1.0](https://arxiv.org/abs/2609.24271). The site lists Jia Shi once for ME-Brain. The [report credits](https://arxiv.org/html/2609.24271v2) list Jia Shi under both action and project leadership.
 
 The November 12 refresh added [LiAuto-MindViT](https://arxiv.org/abs/2609.24337), first posted on September 21.
 
 The October 31 refresh added 16 research records (including an ICLR 2025 workshop paper) and 3 patents. The former `finetuning2025` entry shares arXiv:2503.10434 with `learningpersonalized2025` and its earlier title is searchable through `alternateTitles`. The October additions included ProbeTQA, HMPO, LIRQuant, MachEmbodied-U0, Information-Time PPO, What Makes an Efficient VLA?, LiSTAR, OccDirector, BrainWAM, RISE-RL, RoadVGGT, OpenSkillRisk, VLAFlow, RGS, and STT-Arena.
 
 Publication details were checked against [ACL Anthology](https://aclanthology.org/2026.emnlp-main.900/) for ProbeTQA, [HMPO](https://aclanthology.org/2026.emnlp-main.885/), and [LIRQuant](https://aclanthology.org/2026.findings-emnlp.1589/); Springer for [LiSTAR](https://link.springer.com/chapter/10.1007/978-3-032-37419-6_8), [OccDirector](https://link.springer.com/chapter/10.1007/978-3-032-37196-6_3), and [StreetForward](https://link.springer.com/chapter/10.1007/978-3-032-37359-5_34); and the linked arXiv records for new preprints. CVF proceedings take precedence over Scholar's preprint labels for LinkVLA and DriveCombo. AD-R1 links to the CVPR Findings 2026 proceedings and is labeled accordingly. ICLR 2026 status was confirmed through the official DriveAgent-R1 proceedings and ReflectDrive paper; Scholar supplies the updated ICRA 2026 venue records. Publisher and arXiv author lists can differ between versions; the displayed author list follows the linked publication version.
-
-`metrics_updated_at`, `papers_updated_at`, and each `citationUpdatedAt` use December 12, 2026. Keep the snapshot date and count scope consistent across `data/publications.json`, both homepages, and both publication pages in future refreshes. Match records by the `citation_for_view` parameter in `scholarUrl` and update the `?v=YYYYMMDD` version of the JSON URL on both publication pages.
 
 ## Add an update
 
